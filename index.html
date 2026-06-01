@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>台灣虎部長九州考察團｜手機旅遊 App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fff3bd; --oat:#f8efe0; --wood:#b9824b; --wood2:#8b5e34;
+  --ink:#3d2b1f; --muted:#7e6a57; --card:#fffaf0; --line:#ead8bd;
+  --green:#9ebc8a; --blue:#a9c6d8; --pink:#f5ac9f; --orange:#f0b45f; --shadow:0 12px 30px rgba(116,78,37,.16);
+  --bottom:88px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;font-family:"Zen Maru Gothic",system-ui,-apple-system,"Noto Sans TC",sans-serif;color:var(--ink);background:
+  radial-gradient(circle at 12% 8%, rgba(255,206,96,.35), transparent 26%),
+  radial-gradient(circle at 88% 16%, rgba(255,255,255,.65), transparent 24%),
+  linear-gradient(180deg,#fff9dc 0%,#f8efe0 45%,#fff7e8 100%);min-height:100%}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:
+  radial-gradient(#d6a86b 1.2px,transparent 1.2px);background-size:22px 22px;mask-image:linear-gradient(#000,transparent 85%)}
+.app{max-width:520px;margin:0 auto;padding:14px 14px calc(var(--bottom) + env(safe-area-inset-bottom));}
+.hero{position:relative;overflow:hidden;border:2px solid #fff4d0;border-radius:32px;padding:18px 18px 20px;background:linear-gradient(135deg,#ffe68a,#fff8de 48%,#ead3b0);box-shadow:var(--shadow)}
+.hero h1{font-size:26px;line-height:1.1;margin:0 0 6px;font-weight:900;letter-spacing:.5px}
+.hero .date{font-size:14px;color:#6f4c2f;font-weight:700}
+.hero .roles{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:6px 10px;background:rgba(255,255,255,.66);border:1px solid rgba(139,94,52,.15);font-size:12px;font-weight:700;color:#6a4a30}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.summary .mini{background:rgba(255,250,240,.82);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 8px 20px rgba(116,78,37,.08)}
+.mini b{display:block;font-size:17px}.mini span{font-size:11px;color:var(--muted);font-weight:700}
+.panel{display:none;animation:pop .28s ease}.panel.active{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.section-title{font-size:20px;margin:18px 2px 10px;font-weight:900}
+.day-switch{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory}
+.day-btn{flex:0 0 auto;border:0;border-radius:18px;padding:9px 12px;background:#fffaf0;color:#6a4a30;font-weight:900;box-shadow:0 5px 14px rgba(111,76,47,.1);border:1px solid var(--line)}
+.day-btn.active{background:#f0b45f;color:white;border-color:#f0b45f}
+.day-card,.toolbox,.weather-card,.route-card{border:1px solid var(--line);border-radius:28px;background:rgba(255,250,240,.92);padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+.day-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.day-head h2{font-size:22px;line-height:1.15;margin:0}.day-head p{margin:5px 0 0;color:var(--muted);font-size:13px;font-weight:700}
+.badge-date{background:#3d2b1f;color:#fff;border-radius:18px;padding:8px 10px;font-size:12px;font-weight:900;white-space:nowrap}
+.tipbox{display:grid;gap:8px;margin-top:12px}
+.tip{border-radius:20px;padding:10px 12px;background:#fff3d0;border:1px dashed #e6bd79;font-size:13px;line-height:1.45}.tip b{color:#9a612e}
+.spot{background:#fff;border-radius:24px;margin-top:12px;padding:12px;border:1px solid #f0dfc7;box-shadow:0 7px 18px rgba(116,78,37,.08)}
+.spot-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+.cat{font-size:12px;font-weight:900;border-radius:999px;padding:5px 9px;color:#fff}.food{background:#ef8e72}.act{background:#81aa6b}.shop{background:#b987c7}.view{background:#6da8c8}.hotel{background:#9c7656}.move{background:#7b90b8}
+.duration{font-size:12px;color:var(--muted);font-weight:900;background:#f9efd9;border-radius:999px;padding:5px 8px}
+.spot h3{margin:0;font-size:18px}.spot p{margin:6px 0;color:#5e4d3e;font-size:13px;line-height:1.5}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tag{font-size:12px;border-radius:999px;padding:5px 8px;font-weight:900;background:#fff1c7;color:#8b5e34;border:1px solid #f2d99e}
+.info-line{font-size:12px;background:#f8efe0;border-radius:16px;padding:8px 10px;margin-top:8px;color:#6b5744;line-height:1.4}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:5px;border:0;text-decoration:none;border-radius:16px;padding:10px 8px;font-weight:900;font-size:13px;background:#3d2b1f;color:white}
+.btn.light{background:#fff3d0;color:#684527;border:1px solid #ecd2a3}
+.photo-area{margin-top:10px;border:1px dashed #dab985;border-radius:18px;padding:10px;background:#fffaf3}
+.photo-area label{font-size:12px;font-weight:900;color:#8b5e34}.photo-area input{width:100%;margin-top:6px}.preview{display:flex;gap:8px;overflow-x:auto;margin-top:8px}.preview img{width:72px;height:72px;object-fit:cover;border-radius:14px;border:2px solid #fff}
+
+.fx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.fx-field{background:#fffaf0;border:1px solid #ead8bd;border-radius:18px;padding:10px}
+.fx-field label{display:block;font-size:12px;font-weight:900;color:#8b5e34;margin-bottom:6px}
+.fx-field input{width:100%;border:0;background:transparent;font-size:18px;font-weight:900;color:#3d2b1f;outline:none}
+.fx-result{margin-top:10px;border-radius:20px;background:#fff3d0;border:1px solid #e8c783;padding:12px;font-size:14px;line-height:1.6;color:#5e4d3e}
+.fx-result b{font-size:20px;color:#3d2b1f}
+.quick-amounts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.quick-amounts button{border:0;border-radius:999px;background:#f8efe0;color:#6a4a30;font-weight:900;padding:7px 10px}
+.toolbox h2,.weather-card h2,.route-card h2{margin:0 0 8px;font-size:20px}
+.tools-grid{display:grid;gap:12px}
+.box{background:#fff;border:1px solid #f0dfc7;border-radius:24px;padding:12px}
+.box h3{margin:0 0 8px;font-size:16px}
+.check-row,.shop-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;border-bottom:1px dashed #ead8bd;padding:8px 0;font-size:13px}
+.check-row:last-child,.shop-row:last-child{border-bottom:0}
+.qty{width:48px;border:1px solid #e6d2b2;border-radius:12px;padding:6px;background:#fffaf0;text-align:center}
+.add-line{display:flex;gap:8px;margin-top:10px}.add-line input{flex:1;border:1px solid #e6d2b2;border-radius:14px;padding:10px;background:#fffaf0}.add-line button,.smallbtn{border:0;border-radius:14px;background:#b9824b;color:#fff;font-weight:900;padding:9px 10px}
+.delete{background:#f2d9d1;color:#8e4632;border:0;border-radius:10px;padding:5px 8px}
+.rule-list{margin:0;padding-left:18px;color:#5e4d3e;font-size:13px;line-height:1.6}
+.emergency{display:grid;grid-template-columns:1fr 1fr;gap:8px}.emergency .num{border-radius:20px;background:#fff3d0;padding:12px;text-align:center;font-weight:900}.num b{font-size:24px;display:block}
+.doclink{display:flex;justify-content:space-between;align-items:center;background:#fffaf0;border:1px dashed #d8b982;border-radius:18px;padding:10px;margin-top:8px;font-size:13px}.doclink a{color:#8b5e34;font-weight:900}
+.weather-list{display:grid;gap:10px}.wday{background:#fff;border-radius:22px;padding:12px;border:1px solid #f0dfc7}.wline{font-size:13px;line-height:1.55;color:#5e4d3e}.wline b{font-size:14px;color:#8b5e34}.wline .weather-main{font-weight:900;color:#3d2b1f}.woutfit{display:block;margin-top:6px;font-size:12px;color:#6b5744;line-height:1.45}
+.route-svg{width:100%;height:auto;background:#4d7166;border-radius:24px;border:1px solid #d8c6ab;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.route-card{background:#fffdf8;border:1px solid #f0dfc7;border-radius:26px;padding:16px;box-shadow:0 8px 20px rgba(116,78,37,.05)}
+.route-note{margin:6px 0 12px;font-size:12px;line-height:1.55;color:#7b6754}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#fffaf0;border:1px solid #ead8bd;font-size:11px;font-weight:900;color:#6d5845}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.legend span{font-size:12px;background:#fff;border:1px solid #ead8bd;border-radius:999px;padding:5px 8px;font-weight:900}
+.bottom-nav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(480px,calc(100% - 24px));height:66px;background:rgba(255,250,240,.88);backdrop-filter:blur(16px);border:1px solid rgba(139,94,52,.18);border-radius:28px;box-shadow:0 16px 40px rgba(93,59,26,.22);display:grid;grid-template-columns:repeat(3,1fr);padding:7px;z-index:20}
+.navbtn{border:0;border-radius:22px;background:transparent;color:#7c6249;font-weight:900;font-size:12px}.navbtn.active{background:#3d2b1f;color:#fff}.navbtn span{display:block;font-size:20px;line-height:1}
+.note{font-size:12px;color:#7e6a57;line-height:1.5;margin:8px 3px 0}
+@media (min-width:760px){.app{max-width:860px}.desktop-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.spot-wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.spot{margin-top:0}.summary{grid-template-columns:repeat(6,1fr)}}
+
+.expense-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.expense-form input,.expense-form select{border:1px solid #e6d2b2;border-radius:14px;padding:10px;background:#fffaf0;font-family:inherit}
+.expense-form .wide{grid-column:1/-1}
+.expense-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.expense-actions button{border:0;border-radius:14px;background:#b9824b;color:#fff;font-weight:900;padding:10px;font-family:inherit}
+.expense-actions button.secondary{background:#f2d9d1;color:#8e4632}
+.expense-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.expense-summary .sum-card{background:#fff3d0;border:1px solid #ecd2a3;border-radius:18px;padding:10px;text-align:center}
+.expense-summary .sum-card b{display:block;font-size:16px}
+.expense-summary .sum-card span{font-size:11px;color:#7e6a57;font-weight:900}
+.expense-table{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:12px}
+.expense-table th{color:#7e6a57;text-align:left;font-size:11px;padding:0 5px}
+.expense-table td{background:#fffaf0;border-top:1px solid #ead8bd;border-bottom:1px solid #ead8bd;padding:8px 5px;vertical-align:middle}
+.expense-table td:first-child{border-left:1px solid #ead8bd;border-radius:14px 0 0 14px}
+.expense-table td:last-child{border-right:1px solid #ead8bd;border-radius:0 14px 14px 0}
+.expense-table button{border:0;border-radius:10px;padding:6px 7px;font-weight:900;font-size:11px;margin:1px}
+.edit-exp{background:#fff3d0;color:#8b5e34}
+.del-exp{background:#f2d9d1;color:#8e4632}
+@media (max-width:420px){.expense-summary{grid-template-columns:1fr}.expense-form{grid-template-columns:1fr}.expense-table{font-size:11px}}
+
+.hatto-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.hatto-card{background:#fffaf0;border:1px solid #ead8bd;border-radius:18px;padding:10px}
+.hatto-card b{display:block;font-size:14px;margin-bottom:3px;color:#3d2b1f}
+.hatto-card span{display:block;font-size:12px;line-height:1.45;color:#6b5744}
+.hatto-tag{display:inline-flex;border-radius:999px;background:#eaf3ff;color:#3468a9;border:1px solid #cfe1ff;padding:3px 7px;font-size:11px;font-weight:900;margin-top:6px}
+@media (min-width:760px){.hatto-grid{grid-template-columns:repeat(2,1fr)}}
+
+.flight-rule-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.flight-rule-card{background:#fffaf0;border:1px solid #ead8bd;border-radius:18px;padding:10px}
+.flight-rule-card b{display:block;font-size:14px;margin-bottom:4px;color:#3d2b1f}
+.flight-rule-card ul{margin:0;padding-left:18px;color:#5e4d3e;font-size:12.5px;line-height:1.55}
+.flight-rule-card .airtag{display:inline-flex;border-radius:999px;background:#eef5ff;color:#3468a9;border:1px solid #cfe1ff;padding:3px 7px;font-size:11px;font-weight:900;margin-bottom:6px}
+.warning-mini{background:#fff1e8;border:1px dashed #e5aa79;border-radius:16px;padding:9px 10px;margin-top:10px;font-size:12px;line-height:1.5;color:#704728}
+@media (min-width:760px){.flight-rule-grid{grid-template-columns:repeat(2,1fr)}}
+
+.landmark-gallery{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0 18px}
+.landmark-card{overflow:hidden;background:#fff;border:1px solid #f0dfc7;border-radius:24px;box-shadow:0 8px 20px rgba(116,78,37,.09)}
+.landmark-card img{width:100%;height:158px;object-fit:cover;display:block;background:#f8efe0}
+.landmark-card .lm-body{padding:11px 12px}
+.landmark-card .lm-day{display:inline-flex;border-radius:999px;background:#fff3d0;color:#8b5e34;border:1px solid #ecd2a3;padding:4px 8px;font-size:11px;font-weight:900;margin-bottom:6px}
+.landmark-card h3{font-size:16px;margin:0 0 5px;color:#3d2b1f}
+.landmark-card p{font-size:12.5px;line-height:1.5;color:#5e4d3e;margin:0}
+.landmark-card .lm-tip{margin-top:8px;border-radius:14px;background:#f8efe0;padding:7px 8px;font-size:11.5px;color:#6b5744;font-weight:700}
+.photo-credit{font-size:10.5px;color:#8a765f;margin-top:7px;line-height:1.35}
+@media (min-width:760px){.landmark-gallery{grid-template-columns:repeat(2,1fr)}.landmark-card img{height:190px}}
+
+.landmark-card.img-failed{border-style:dashed}
+.photo-credit a{color:#8b5e34;font-weight:900;text-decoration:underline}
+
+.photo-panel{height:150px;display:flex;align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(135deg,#fff3d0,#eaf3ff);border-bottom:1px solid #f0dfc7;color:#6b5744;
+  font-weight:900;font-size:15px;padding:14px}
+.photo-panel span{display:block;font-size:12px;color:#8a765f;margin-top:5px;font-weight:700}
+.photo-link-btn{display:inline-flex;margin-top:9px;text-decoration:none;border-radius:14px;padding:8px 10px;
+  background:#3d2b1f;color:#fff;font-size:12px;font-weight:900}
+
+.lm-illu svg{width:102px;height:102px}
+@media (max-width:520px){
+
+.kawaii-sticker .lm-illu /* top sticker crops */
+/* card sticker crops */
+
+.kawaii-sticker .lm-illu 
+
+/* （黑 / 白 / 紅） */
+.hero{
+  background:linear-gradient(180deg,#1d1d1f 0%, #2a2a2d 100%);
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  width:18px;height:18px;border-radius:50%;
+  background:#ff3b30;opacity:.95;
+  top:22px;
+  box-shadow:0 0 0 6px rgba(255,255,255,.08);
+}
+.hero:before{left:18px}
+.hero:after{right:18px}
+.hero h1,.hero p,.hero .meta{color:#fff}
+.hero .pill{
+  color:#2b1b14 !important;
+  background:rgba(255,250,240,.92);
+  border:1px solid rgba(255,255,255,.75);
+  font-weight:900;
+  text-shadow:none;
+  box-shadow:0 4px 12px rgba(0,0,0,.10);
+}
+.summary .card:nth-child(1){background:#fff;border:2px solid #181818}
+.summary .card:nth-child(2){background:#fff5f5;border:1px solid #ffd2d2}
+.summary .card:nth-child(3){background:#fff;border:1px solid #181818}
+.summary .card:nth-child(4){background:#fff5f5;border:1px solid #ffd2d2}
+
+.kumamon-banner{
+  margin:12px 0 4px;
+  background:linear-gradient(135deg,#181818,#303030);
+  color:#fff;border-radius:22px;padding:14px 16px;
+  position:relative;overflow:hidden;
+  box-shadow:0 8px 18px rgba(0,0,0,.12);
+}
+.kumamon-banner:before,.kumamon-banner:after{
+  content:"";
+  position:absolute;top:18px;width:14px;height:14px;border-radius:50%;
+  background:#ff3b30;
+}
+.kumamon-banner:before{left:14px}
+.kumamon-banner:after{right:14px}
+.kumamon-banner h3{margin:0 0 6px;font-size:16px}
+.kumamon-banner p{margin:0;font-size:12.5px;line-height:1.6;color:#f5f5f5}
+.kumamon-badge{
+  display:inline-flex;margin-top:8px;padding:4px 10px;border-radius:999px;
+  background:#fff;color:#1d1d1f;font-weight:900;font-size:11px;
+}
+
+.landmark-card.kumamon-card{
+  overflow:hidden;
+  background:#fff;
+  border:2px solid #181818;
+  border-radius:24px;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+.landmark-card.kumamon-card .lm-body{padding:13px 14px}
+.landmark-card.kumamon-card .lm-day{
+  background:#181818;
+  color:#fff;
+  border:1px solid #181818;
+}
+.landmark-card.kumamon-card h3{
+  position:relative;
+  padding-left:34px;
+}
+.landmark-card.kumamon-card h3:before,
+.landmark-card.kumamon-card h3:after{
+  content:"";
+  position:absolute;
+  top:5px;width:10px;height:10px;border-radius:50%;
+  background:#ff3b30;
+}
+.landmark-card.kumamon-card h3:before{left:0}
+.landmark-card.kumamon-card h3:after{left:14px}
+.landmark-card.kumamon-card .lm-tip{
+  background:#fff5f5;
+  border:1px dashed #ffb8b3;
+  color:#5c3030;
+}
+.toolbox h2{
+  position:relative;
+  padding-left:42px;
+}
+.toolbox h2:before{
+  content:"● ●";
+  color:#ff3b30;
+  letter-spacing:2px;
+  position:absolute;left:0;top:0;
+  font-size:16px;
+}
+
+@media (max-width:520px){
+  }
+
+
+.legend.legend-plain{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+  margin-top:10px;
+}
+.legend.legend-plain > span{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:transparent !important;
+  border:none !important;
+  padding:0 !important;
+  border-radius:0 !important;
+  font-size:12px;
+  font-weight:900;
+  color:#6d5845;
+}
+.legend.legend-plain .lg-symbol{
+  display:inline-flex;
+  width:18px;
+  flex:0 0 18px;
+  justify-content:center;
+  align-items:center;
+  line-height:1;
+}
+.legend.legend-plain .lg-south{color:#ef9d5b;font-size:14px}
+.legend.legend-plain .lg-north{color:#4f8df7;font-size:14px}
+.legend.legend-plain .lg-return{color:#f0c64f;font-size:18px}
+
+
+.legend.legend-plain .lg-north{color:#4f8df7 !important;font-size:14px !important}
+.legend.legend-plain .lg-return{color:#f0c64f !important;font-size:18px !important}
+
+
+.legend.legend-plain{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
+  margin-top:12px;
+}
+.legend.legend-plain > span{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:transparent !important;
+  border:none !important;
+  padding:0 !important;
+  border-radius:0 !important;
+  font-size:12px;
+  font-weight:900;
+  color:#6d5845;
+  line-height:1.5;
+}
+.legend.legend-plain .lg-symbol{
+  display:inline-flex;
+  width:20px;
+  flex:0 0 20px;
+  justify-content:center;
+  align-items:center;
+  line-height:1;
+}
+.legend.legend-plain .lg-south{color:#ef9d5b !important;font-size:13px !important}
+.legend.legend-plain .lg-north{color:#4f8df7 !important;font-size:14px !important}
+.legend.legend-plain .lg-return{color:#f0c64f !important;font-size:18px !important}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <h1>台灣虎部長<br>九州考察團</h1>
+    <div class="date">2026 / 6 / 2（二）— 6 / 9（二）｜熊本・宮崎・阿蘇・別府・由布院</div>
+    <div class="roles">
+      <span class="pill">💛 總召＆隨車護理師：姑姑</span>
+      <span class="pill">🚗 駕駛：兔爸 / 龍哥</span>
+      <span class="pill">🧭 行程規劃：阿姑</span>
+      <span class="pill">✨ 全能機動：兔媽</span>
+      <span class="pill">🛒 庶務二科：阿嬤 / 嗯婆</span>
+      <span class="pill">🏃 排隊卡位：阿公</span>
+    </div>
+    
+  </header>
+<div class="summary">
+    <div class="mini"><b>8天</b><span>熊本進出</span></div>
+    <div class="mini"><b>2車</b><span>自駕＋市區巴士</span></div>
+    <div class="mini"><b>溫泉</b><span>別府・阿蘇</span></div>
+    <div class="mini"><b>必拍</b><span>熊本熊・高千穗</span></div>
+    <div class="mini"><b>必買</b><span>AEON・唐吉軻德</span></div>
+    <div class="mini"><b>雨備</b><span>6月梅雨期</span></div>
+  </div>
+
+  <main id="itinerary" class="panel active">
+    <h2 class="section-title">每日行程 Itinerary</h2>
+    <div class="day-switch" id="daySwitch"></div>
+
+    <section class="toolbox">
+      <h2>📍 八天重點景點介紹</h2>
+      <p class="note">每一天挑一個最具代表性的景點或區域，保留簡短介紹與必拍重點，版面改回乾淨清爽。</p>
+      <div class="landmark-gallery">
+        <article class="landmark-card kumamon-card"><div class="lm-body">
+            <span class="lm-day">Day 1｜6/2 熊本</span>
+            <h3>AMU PLAZA Kumamoto・熊本站周邊</h3>
+            <p>第一天抵達後以熊本站、AMU PLAZA、BIC CAMERA、超市補給為主，是最方便集合、吃晚餐與採買的區域。</p>
+            <div class="lm-tip">必拍：熊本站前廣場＋AMU PLAZA外觀，適合當旅程第一張集合照。</div>
+          </div>
+        </article>
+        <article class="landmark-card kumamon-card"><div class="lm-body">
+            <span class="lm-day">Day 2｜6/3 宮崎</span>
+            <h3>青島神社・鬼之洗衣板</h3>
+            <p>青島神社位在海上的青島，周圍有被稱為鬼之洗衣板的波狀岩層，神社朱紅色建築與南國植物很有宮崎感。</p>
+            <div class="lm-tip">必拍：退潮岩層紋路、鳥居、神社紅色屋簷；海邊風大，手機要拿穩。</div>
+          </div>
+        </article>
+        <article class="landmark-card kumamon-card"><div class="lm-body">
+            <span class="lm-day">Day 3｜6/4 高千穗</span>
+            <h3>高千穗峽・真名井瀑布</h3>
+            <p>高千穗峽以柱狀節理峽谷與真名井瀑布聞名，是整趟行程最有神話感與自然震撼的景點。</p>
+            <div class="lm-tip">必拍：步道上方俯拍瀑布與峽谷交會，雨後石階濕滑請慢走。</div>
+          </div>
+        </article>
+        <article class="landmark-card kumamon-card"><div class="lm-body">
+            <span class="lm-day">Day 4｜6/5 阿蘇・別府</span>
+            <h3>阿蘇神社・Komeko・九州自然動物園</h3>
+            <p>這天從阿蘇出發，先到阿蘇神社參拜，再安排 Komeko，接著前往九州自然動物園，晚上入住別府。</p>
+            <div class="lm-tip">必拍：阿蘇神社樓門、Komeko甜點、動物園近距離互動畫面；山路與戶外行程請備傘。</div>
+          </div>
+        </article>
+        <article class="landmark-card kumamon-card"><div class="lm-body">
+            <span class="lm-day">Day 5｜6/6 別府</span>
+            <h3>海地獄・別府地獄巡禮</h3>
+            <p>海地獄是別府地獄巡禮中代表性景點，藍色溫泉池、蒸氣與園區足湯都很適合長輩與小孩一起走。</p>
+            <div class="lm-tip">必拍：藍色池面與白色湯煙；不要太靠近熱源，先確認足湯區動線。</div>
+          </div>
+        </article>
+        <article class="landmark-card kumamon-card"><div class="lm-body">
+            <span class="lm-day">Day 6｜6/7 熊本</span>
+            <h3>熊本城周邊・傳統工藝館</h3>
+            <p>熊本市區日安排傳統工藝館與AEON採買，若時間與體力允許，可順拍熊本城周邊作為城市代表照。</p>
+            <div class="lm-tip">必拍：熊本城遠景、工藝小物細節；週日購物退稅建議早一點完成。</div>
+          </div>
+        </article>
+        <article class="landmark-card kumamon-card"><div class="lm-body">
+            <span class="lm-day">Day 7｜6/8 熊本</span>
+            <h3>SAKURA MACHI・熊本熊部長</h3>
+            <p>櫻町購物中心有頂樓巨大熊本熊，下午接熊本熊部長上班表演，這天是熊本市區最可愛的拍照日。</p>
+            <div class="lm-tip">必拍：頂樓巨大熊本熊、商場外觀、熊本熊表演揮手瞬間；表演請提早卡位。</div>
+          </div>
+        </article>
+        <article class="landmark-card kumamon-card"><div class="lm-body">
+            <span class="lm-day">Day 8｜6/9 回程</span>
+            <h3>阿蘇熊本機場・回台收尾</h3>
+            <p>最後一天從通町筋搭機場巴士前往阿蘇熊本機場，適合整理退稅品、伴手禮與拍最後的回程紀念照。</p>
+            <div class="lm-tip">必拍：機場外觀、登機口、最後戰利品集合照；行動電源記得放隨身。</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div id="dayContainer"></div>
+  </main>
+
+  <main id="guide" class="panel">
+    <h2 class="section-title">行前指南 Guide</h2>
+    <div class="toolbox">
+      <h2>🧰 旅遊導覽書工具盒</h2>
+      <p class="note">清單會自動存在這台手機/電腦的瀏覽器，重新開啟也會保留。</p>
+      <div class="tools-grid">
+        <div class="box">
+          <h3>🎒 行李打包清單</h3>
+          <div id="packTabs" class="day-switch"></div>
+          <div id="packList"></div>
+          <div class="add-line"><input id="newPack" placeholder="新增物品，例如：雨衣、暈車藥"><button onclick="addPack()">新增</button></div>
+        </div>
+        <div class="box">
+          <h3>🛍️ 日本購物清單</h3>
+          <div id="shopList"></div>
+          <div class="add-line"><input id="newShop" placeholder="新增必買，例如：熊本限定零食"><button onclick="addShop()">新增</button></div>
+        </div>
+        <div class="box">
+          <h3>💱 換匯小工具</h3>
+          <p class="note">最後更新：2026/06/01 18:40，臺灣銀行日圓現金賣出 0.2004；仍可自行輸入你實際換到的匯率。</p>
+          <div class="fx-grid">
+            <div class="fx-field"><label>匯率：1 日圓 = 幾台幣</label><input id="fxRate" type="number" step="0.0001" value="0.2004" oninput="calcFx()"></div>
+            <div class="fx-field"><label>台幣 TWD</label><input id="twdInput" type="number" inputmode="decimal" placeholder="輸入台幣" oninput="calcFx('twd')"></div>
+            <div class="fx-field"><label>日幣 JPY</label><input id="jpyInput" type="number" inputmode="numeric" placeholder="輸入日幣" oninput="calcFx('jpy')"></div>
+            <div class="fx-field"><label>常用估算</label><input id="fxMemo" readonly value="輸入金額後自動計算"></div>
+          </div>
+          <div class="quick-amounts">
+            <button onclick="setJpy(1000)">¥1,000</button>
+            <button onclick="setJpy(5000)">¥5,000</button>
+            <button onclick="setJpy(10000)">¥10,000</button>
+            <button onclick="setTwd(1000)">NT$1,000</button>
+            <button onclick="setTwd(5000)">NT$5,000</button>
+          </div>
+          <div class="fx-result" id="fxResult">輸入台幣或日幣後，這裡會顯示換算結果。</div>
+        </div>
+        <div class="box">
+          <h3>📌 日本旅遊規範提醒</h3>
+          <ul class="rule-list">
+            <li>退稅商品與收據、護照要集中管理，食品/藥妝不要在日本境內拆封退稅包裝。</li>
+            <li>自駕靠左行駛，駕駛請隨身帶台灣駕照、日文譯本、護照與租車資料。</li>
+            <li>溫泉入浴前先沖洗，毛巾不放入浴池；刺青規範依各設施現場公告。</li>
+            <li>神社參拜、室內拍攝、店內拍餐點前，注意是否有禁止攝影標示。</li>
+            <li>日本垃圾桶少，車上準備小垃圾袋；便利商店用餐區規定依店家。</li>
+          </ul>
+        </div>
+      <div class="box">
+        <h3>💳 個人支出帳本</h3>
+        <p class="note">可記錄自己的餐費、交通、購物、門票與雜支。資料會存在目前這台手機/瀏覽器。</p>
+        <div class="expense-summary">
+          <div class="sum-card"><span>日幣支出</span><b id="expenseJpyTotal">¥0</b></div>
+          <div class="sum-card"><span>台幣支出</span><b id="expenseTwdTotal">NT$0</b></div>
+          <div class="sum-card"><span>總筆數</span><b id="expensePerPerson">¥0</b></div>
+        </div>
+        <div class="expense-form">
+          <input id="expDate" type="date" aria-label="日期">
+          <select id="expCat" aria-label="分類">
+            <option value="餐費">餐費</option>
+            <option value="停車">停車</option>
+            <option value="加油">加油</option>
+            <option value="門票">門票</option>
+            <option value="購物">購物</option>
+            <option value="交通">交通</option>
+            <option value="雜支">雜支</option>
+          </select>
+          <input id="expItem" class="wide" type="text" placeholder="項目名稱，例如：海地獄門票、停車費">
+          <input id="expAmount" type="number" min="0" inputmode="decimal" placeholder="金額">
+          <select id="expCurrency" aria-label="幣別">
+            <option value="JPY">日幣 JPY</option>
+            <option value="TWD">台幣 TWD</option>
+          </select>
+          <input id="expPayer" class="wide" type="text" placeholder="備註，例如：自己買、伴手禮、現金支付">
+        </div>
+        <div class="expense-actions">
+          <button onclick="saveExpense()" id="expenseSaveBtn">新增個人支出</button>
+          <button class="secondary" onclick="resetExpenseForm()">清空欄位</button>
+        </div>
+        <table class="expense-table">
+          <thead>
+            <tr><th>日期</th><th>分類</th><th>項目</th><th>金額</th><th>備註</th><th>操作</th></tr>
+          </thead>
+          <tbody id="expenseList"></tbody>
+        </table>
+      </div>
+
+      <div class="box">
+        <h3>♨️ 別府八湯功效速查</h3>
+        <p class="note">別府八湯是別府市內八個溫泉鄉的總稱，各區泉質與泡湯感不同。以下以「常見泉質＋泡湯感受」整理，實際泉質仍以各浴場公告為準；有心血管疾病、皮膚傷口、懷孕、酒後或身體不適者，請先避免泡湯或詢問醫師。</p>
+        <div class="hatto-grid">
+          <div class="hatto-card"><b>鐵輪溫泉 Kannawa</b><span>常見鹽化物泉、酸性泉與含鐵泉等，湯煙多、溫泉感強。泡後常有溫熱包覆感，適合想體驗別府代表性溫泉氣氛的人。</span><em class="hatto-tag">溫熱感・湯煙體驗</em></div>
+          <div class="hatto-card"><b>別府溫泉 Beppu</b><span>車站周邊泉質多樣，常見單純泉、碳酸氫鹽泉與鹽化物泉。泡湯門檻低，適合第一次到別府、想輕鬆放鬆的人。</span><em class="hatto-tag">入門・放鬆</em></div>
+          <div class="hatto-card"><b>明礬溫泉 Myoban</b><span>以硫磺感、酸性泉與白濁湯印象鮮明。泡湯感較有存在感，適合喜歡溫泉味、想拍湯之花小屋與白色溫泉的人。</span><em class="hatto-tag">硫磺感・白濁湯</em></div>
+          <div class="hatto-card"><b>觀海寺溫泉 Kankaiji</b><span>地勢較高，常搭配景觀型溫泉。泡湯重點是邊放鬆邊看別府灣景色，適合想要「景觀＋休息」的人。</span><em class="hatto-tag">景觀・舒緩疲勞感</em></div>
+          <div class="hatto-card"><b>堀田溫泉 Horita</b><span>靠山區，環境較安靜，常見碳酸氫鹽泉等。泡湯感較溫和，適合不想人擠人、想安靜休息的人。</span><em class="hatto-tag">安靜・溫和感</em></div>
+          <div class="hatto-card"><b>龜川溫泉 Kamegawa</b><span>靠海邊，常見鹽化物泉，也有海濱砂湯體驗。泡後有保溫感，適合想體驗海邊泡湯或砂湯的人。</span><em class="hatto-tag">保溫感・砂湯</em></div>
+          <div class="hatto-card"><b>柴石溫泉 Shibaseki</b><span>歷史感較強、環境清幽，泉質依浴場不同。適合喜歡古湯氛圍、想避開觀光人潮的人。</span><em class="hatto-tag">古湯・清幽</em></div>
+          <div class="hatto-card"><b>濱脇溫泉 Hamawaki</b><span>被視為別府溫泉發祥地之一，街區樸實、共同浴場感強。適合想感受在地日常泡湯文化的人。</span><em class="hatto-tag">在地感・共同浴場</em></div>
+        </div>
+        <p class="note">泡湯小提醒：先沖洗再入浴；一次約 5–10 分鐘，起身補水休息；長輩、小孩或容易頭暈者不要泡太久。</p>
+      </div>
+
+      <div class="box">
+        <h3>✈️ 飛日本手提／託運規定速查</h3>
+        <p class="note">依目前可查的航空公司與機場安檢規定整理，實際仍以你的機票訂單、航空公司官網與機場現場公告為準。這趟有 IT 虎航與 CI 華航，最容易被檢查的是：手提重量、液體、行動電源。</p>
+        <div class="flight-rule-grid">
+          <div class="flight-rule-card">
+            <span class="airtag">台灣虎航 IT</span>
+            <b>手提行李</b>
+            <ul>
+              <li>1件手提行李＋1件個人隨身物品。</li>
+              <li>兩件合計重量以 10kg 為上限。</li>
+              <li>手提行李尺寸約 54 × 38 × 23 cm 內。</li>
+              <li>登機口可能會量尺寸與秤重，超過需付費託運。</li>
+            </ul>
+          </div>
+          <div class="flight-rule-card">
+            <span class="airtag">台灣虎航 IT</span>
+            <b>託運行李</b>
+            <ul>
+              <li>依購票時加購公斤數為準，出發前可先查訂單。</li>
+              <li>單件託運行李外部三邊和不可超過 203 cm。</li>
+              <li>行動電源、備用鋰電池不可放託運。</li>
+            </ul>
+          </div>
+          <div class="flight-rule-card">
+            <span class="airtag">中華航空 CI</span>
+            <b>手提行李</b>
+            <ul>
+              <li>經濟艙通常為 1件手提行李＋1件個人物品。</li>
+              <li>手提行李以 7kg、56 × 36 × 23 cm 內為原則。</li>
+              <li>若客艙置物空間不足，航空公司可能要求改託運。</li>
+            </ul>
+          </div>
+          <div class="flight-rule-card">
+            <span class="airtag">中華航空 CI</span>
+            <b>託運行李</b>
+            <ul>
+              <li>日本／亞洲短程經濟艙依票種不同，常見為 1–2件。</li>
+              <li>每件多以 23kg 為上限，三邊和 158 cm 內。</li>
+              <li>請以訂位紀錄顯示的免費行李額為準。</li>
+            </ul>
+          </div>
+          <div class="flight-rule-card">
+            <span class="airtag">安檢共通</span>
+            <b>液體、凝膠、噴霧</b>
+            <ul>
+              <li>手提每瓶容器不可超過 100 ml。</li>
+              <li>需集中放入透明可重複密封袋，總容量約 1L 內。</li>
+              <li>超過 100 ml 的化妝水、洗髮精、保養品請放託運。</li>
+            </ul>
+          </div>
+          <div class="flight-rule-card">
+            <span class="airtag">2026更新重點</span>
+            <b>行動電源／鋰電池</b>
+            <ul>
+              <li>行動電源、備用鋰電池只能手提，不能託運。</li>
+              <li>每人最多 2個行動電源。</li>
+              <li>飛行中不可使用行動電源，也不可替行動電源充電。</li>
+              <li>建議放在座位下方隨身包，不要壓在行李最底層。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="warning-mini">
+          <b>姑姑提醒：</b>藥品、護照、現金、信用卡、行動電源、相機、貴重物品請放隨身；剪刀、美工刀、超過 100ml 液體請放託運。回程在日本機場買的液體免稅品，不要拆封安檢袋。
+        </div>
+      </div>
+
+        <div class="box">
+          <h3>🚨 緊急資訊</h3>
+          <div class="emergency">
+            <div class="num"><b>110</b>警察</div>
+            <div class="num"><b>119</b>消防・救護</div>
+          </div>
+          <p class="note"><b>駐日台北經濟文化代表處</b><br>日本境內：03-3280-7811｜夜間警衛室：03-3280-7917<br>緊急手機：080-1009-7179 / 080-1009-7436</p>
+        </div>
+        <div class="box">
+          <h3>📚 資料總匯</h3>
+          <div class="doclink"><span>✈️ 航班資訊：IT766 / CI194 / CI195 / IT767</span><a href="#itinerary" onclick="switchPanel('itinerary')">看行程</a></div>
+          <div class="doclink"><span>🏨 飯店訂單：ONE STATION、JR Kyushu、Fairfield、御宿野乃、Hotel Castle、OMO5</span><a href="https://drive.google.com/" target="_blank">雲端</a></div>
+          <div class="doclink"><span>🚗 自駕租車憑證：取車、保險、ETC、兒童座椅、還車加油收據</span><a href="https://drive.google.com/" target="_blank">雲端</a></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <main id="weather" class="panel">
+    <h2 class="section-title">天氣總攬 Weather</h2>
+    <div class="weather-card">
+      <h2>☔ 6月九州穿搭提醒</h2>
+      <p class="note">最後更新：2026/06/01 18:40。日本氣象廳 6/1 17:00 熊本預報：6/2 雨、局部雷雨且可能激烈降雨；6/3 轉多雲時晴。宮崎官方週間資料顯示 6/2–6/3 降雨機率仍高。6/5 後多雲為主，但梅雨季午後與山區仍保留雨備。</p>
+      <div class="weather-list" id="weatherList"></div>
+      <p class="note">天氣依據：日本氣象廳熊本地方氣象台 2026/06/01 17:00 預報、宮崎地方氣象台週間預報，以及臺灣銀行 2026/06/01 18:40 日圓牌告匯率；阿蘇、別府、由布院依鄰近區域與山區／溫泉區特性保守估算。請以出發前 24 小時航班、道路與氣象公告為準。</p>
+    </div>
+    
+<div class="route-card">
+      <h2>🗺️ 北九州・南九州行程路線圖</h2>
+      
+      <svg class="route-svg" viewBox="0 0 420 360" role="img" aria-label="北九州南九州行程路線圖（童話地圖風）">
+        <defs>
+          <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#2e4a43" flood-opacity=".18"/>
+          </filter>
+        </defs>
+
+        <!-- background -->
+        <rect width="420" height="360" fill="#4f7268"/>
+        <circle cx="42" cy="52" r="22" fill="rgba(255,255,255,.04)"/>
+        <circle cx="376" cy="68" r="28" fill="rgba(255,255,255,.05)"/>
+
+        <!-- island -->
+        <g filter="url(#softShadow)">
+          <path d="M84 38
+                   C54 46,28 70,22 108
+                   C18 133,26 154,20 181
+                   C16 202,26 233,48 254
+                   C67 274,76 300,101 310
+                   C140 326,195 322,228 314
+                   C265 304,291 320,325 300
+                   C346 288,366 266,380 245
+                   C393 226,401 194,397 165
+                   C393 139,385 117,389 97
+                   C395 70,379 47,353 38
+                   C320 25,283 30,254 25
+                   C221 19,190 28,160 30
+                   C132 33,109 30,84 38Z"
+                fill="#a8c987" stroke="#e1cfaa" stroke-width="3"/>
+
+          <!-- mountains -->
+          <path d="M235 56l24-34 28 34z" fill="#2d4f47"/>
+          <path d="M256 24l-7 9h16z" fill="#f5f4ef"/>
+          <path d="M266 58l30-42 34 42z" fill="#24453d"/>
+          <path d="M296 18l-8 10h18z" fill="#f5f4ef"/>
+          <path d="M302 60l22-28 18 28z" fill="#31574d"/>
+          <path d="M170 76l18-24 16 24z" fill="#4d7b58"/>
+
+          <!-- river -->
+<!-- roads base -->
+<!-- route colors -->
+          <!-- south kyushu -->
+          <path d="M164 74 C150 95,147 108,152 125 C158 144,170 151,185 150"
+                fill="none" stroke="#ef9d5b" stroke-width="5" stroke-linecap="round"/>
+          <path d="M185 150 C160 148,141 143,121 139"
+                fill="none" stroke="#ef9d5b" stroke-width="5" stroke-linecap="round"/>
+          <path d="M121 139 C114 160,111 182,115 201"
+                fill="none" stroke="#ef9d5b" stroke-width="5" stroke-linecap="round"/>
+          <!-- north kyushu -->
+          <path d="M185 150 C222 147,245 150,273 164 C288 171,286 188,271 194"
+                fill="none" stroke="#5d8da0" stroke-width="5" stroke-linecap="round"/>
+          
+          <!-- return -->
+          <path d="M193 228 C184 215,179 201,176 184 C172 156,168 118,164 74"
+                fill="none" stroke="#9da5ad" stroke-width="4.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+
+          <!-- decorative small roads -->
+          <path d="M184 242C212 232,228 224,247 228" fill="none" stroke="#f8ead7" stroke-width="8" stroke-linecap="round"/>
+          <path d="M240 100C252 108,260 116,268 126" fill="none" stroke="#f8ead7" stroke-width="8" stroke-linecap="round"/>
+
+          <!-- houses -->
+          <g stroke="#6f674f" stroke-width="1.6">
+            <g transform="translate(85,252)">
+              <rect x="0" y="10" width="24" height="17" rx="2" fill="#f6d8ac"/><path d="M-2 12L12 0l14 12" fill="#da9169"/>
+            </g>
+            <g transform="translate(138,110)">
+              <rect x="0" y="10" width="23" height="16" rx="2" fill="#f5e5b8"/><path d="M-1 12L11 2l13 10" fill="#5c8b7f"/>
+            </g>
+            <g transform="translate(205,210)">
+              <rect x="0" y="10" width="23" height="16" rx="2" fill="#f5d8b3"/><path d="M-1 12L11 2l13 10" fill="#d78e6a"/>
+            </g>
+            <g transform="translate(250,84)">
+              <rect x="0" y="10" width="23" height="16" rx="2" fill="#f5e5b8"/><path d="M-1 12L11 2l13 10" fill="#d6a25c"/>
+            </g>
+            <g transform="translate(306,224)">
+              <rect x="0" y="10" width="24" height="16" rx="2" fill="#f8dab9"/><path d="M-2 12L12 1l14 11" fill="#d97757"/>
+            </g>
+            <g transform="translate(310,120)">
+              <rect x="0" y="10" width="24" height="16" rx="2" fill="#f6e8c2"/><path d="M-2 12L12 0l14 12" fill="#7b6a58"/>
+            </g>
+            <g transform="translate(66,160)">
+              <rect x="0" y="10" width="22" height="15" rx="2" fill="#f6e8c2"/><path d="M-2 12L10 2l14 10" fill="#8c6a5c"/>
+            </g>
+            <g transform="translate(170,270)">
+              <rect x="0" y="10" width="22" height="15" rx="2" fill="#f6e8c2"/><path d="M-2 12L10 2l14 10" fill="#8c6a5c"/>
+            </g>
+          </g>
+
+          <!-- trees -->
+          <g fill="#355f45">
+            <path d="M63 103l10-18 10 18z"/><rect x="71" y="103" width="4" height="10" fill="#5d6b52"/>
+            <path d="M80 90l11-20 11 20z"/><rect x="89" y="90" width="4" height="10" fill="#5d6b52"/>
+            <path d="M104 80l10-18 10 18z"/><rect x="112" y="80" width="4" height="10" fill="#5d6b52"/>
+            <path d="M317 90l10-18 10 18z"/><rect x="325" y="90" width="4" height="10" fill="#5d6b52"/>
+            <path d="M332 104l10-18 10 18z"/><rect x="340" y="104" width="4" height="10" fill="#5d6b52"/>
+            <path d="M274 262l10-18 10 18z"/><rect x="282" y="262" width="4" height="10" fill="#5d6b52"/>
+            <path d="M296 270l10-18 10 18z"/><rect x="304" y="270" width="4" height="10" fill="#5d6b52"/>
+            <path d="M111 296l10-18 10 18z"/><rect x="119" y="296" width="4" height="10" fill="#5d6b52"/>
+            <path d="M234 284l10-18 10 18z"/><rect x="242" y="284" width="4" height="10" fill="#5d6b52"/>
+            <path d="M205 120l9-16 9 16z"/><rect x="212" y="120" width="4" height="10" fill="#5d6b52"/>
+            <path d="M228 135l9-16 9 16z"/><rect x="235" y="135" width="4" height="10" fill="#5d6b52"/>
+          </g>
+
+          <!-- route nodes and labels -->
+          <g font-family="sans-serif" font-weight="900" fill="#514233">
+            <!-- 熊本 -->
+            <circle cx="164" cy="74" r="8" fill="#f36e67" stroke="#fff8ef" stroke-width="3"/>
+            <rect x="126" y="52" width="34" height="19" rx="9.5" fill="#fff7ea"/><text x="143" y="61.5" font-size="10.5" text-anchor="middle" dominant-baseline="middle">熊本</text>
+
+            <!-- 人吉/えびの -->
+            <circle cx="121" cy="139" r="8" fill="#ef9d5b" stroke="#fff8ef" stroke-width="3"/>
+            <rect x="52" y="125" width="62" height="20" rx="10" fill="#fff7ea"/><text x="83" y="135" font-size="9.8" text-anchor="middle" dominant-baseline="middle">人吉・えびの</text>
+
+            <!-- 宮崎青島 -->
+            <circle cx="115" cy="201" r="8" fill="#ef9d5b" stroke="#fff8ef" stroke-width="3"/>
+            <rect x="35" y="188" width="70" height="20" rx="10" fill="#fff7ea"/><text x="70" y="198" font-size="9.8" text-anchor="middle" dominant-baseline="middle">宮崎・青島</text>
+
+            <!-- 高千穗 -->
+            <circle cx="185" cy="150" r="8" fill="#f0c869" stroke="#fff8ef" stroke-width="3"/>
+            <rect x="192" y="129" width="48" height="19" rx="9.5" fill="#fff7ea"/><text x="216" y="138.5" font-size="10.2" text-anchor="middle" dominant-baseline="middle">高千穗</text>
+
+            <!-- 阿蘇 -->
+            <circle cx="273" cy="164" r="8" fill="#5d8da0" stroke="#fff8ef" stroke-width="3"/>
+            <rect x="282" y="145" width="31" height="19" rx="9.5" fill="#fff7ea"/><text x="297.5" y="154.5" font-size="10.2" text-anchor="middle" dominant-baseline="middle">阿蘇</text>
+
+            <!-- 別府 -->
+            <circle cx="271" cy="194" r="8" fill="#5d8da0" stroke="#fff8ef" stroke-width="3"/>
+            <rect x="280" y="197" width="31" height="19" rx="9.5" fill="#fff7ea"/><text x="295.5" y="206.5" font-size="10.2" text-anchor="middle" dominant-baseline="middle">別府</text>
+
+            <!-- 由布院 -->
+            <circle cx="201" cy="234" r="8" fill="#5d8da0" stroke="#fff8ef" stroke-width="3"/>
+            <rect x="208" y="240" width="43" height="19" rx="9.5" fill="#fff7ea"/><text x="229.5" y="249.5" font-size="10.2" text-anchor="middle" dominant-baseline="middle">由布院</text>
+          </g>
+
+          <!-- day labels -->
+          <g font-family="sans-serif" font-size="9.5" font-weight="900" fill="#6e6252">
+            <rect x="133" y="84" width="24" height="14" rx="7" fill="#fff9ef"/><text x="139" y="94">D2</text>
+            <rect x="157" y="154" width="24" height="14" rx="7" fill="#fff9ef"/><text x="163" y="164">D3</text>
+            <rect x="283" y="175" width="24" height="14" rx="7" fill="#fff9ef"/><text x="289" y="185">D4</text>
+            <rect x="211" y="223" width="24" height="14" rx="7" fill="#fff9ef"/><text x="217" y="233">D5</text>
+          </g>
+        </g>
+
+        <!-- footer legend -->
+        <g filter="url(#softShadow)">
+          <rect x="38" y="318" width="344" height="28" rx="14" fill="#fff8ee"/>
+          <rect x="52" y="327" width="10" height="10" rx="1.5" fill="#ef9d5b"/><text x="67" y="336" font-size="10.2" font-weight="900" fill="#5a4d3f">南九州路線</text>
+          <path d="M154 325 L147 339 L161 339 Z" fill="#4f8df7"/><text x="164" y="336" font-size="10.2" font-weight="900" fill="#5a4d3f">北九州路線</text>
+          <circle cx="251" cy="332" r="7" fill="#f0c64f"/><text x="265" y="336" font-size="10.2" font-weight="900" fill="#5a4d3f">回熊本虛線</text>
+        </g>
+      </svg>
+      <div class="legend legend-plain">
+        <span><span class="lg-symbol lg-south">■</span><span>南九州：熊本 → 人吉／えびの → 宮崎・青島 → 高千穗</span></span>
+        <span><span class="lg-symbol lg-north">▲</span><span>北九州：高千穗 → 阿蘇 → 別府 → 由布院</span></span>
+        <span><span class="lg-symbol lg-return">●</span><span>灰色虛線：最後回熊本</span></span>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<nav class="bottom-nav">
+  <button class="navbtn active" onclick="switchPanel('itinerary')"><span>🗓️</span>行程</button>
+  <button class="navbtn" onclick="switchPanel('guide')"><span>🧰</span>指南</button>
+  <button class="navbtn" onclick="switchPanel('weather')"><span>☁️</span>天氣</button>
+</nav>
+
+<script>
+const days = [{"id": "d1", "date": "6/2（二）", "title": "抵達熊本・購物暖身", "places": "熊本機場 → 大津 → 光之森 → 熊本車站", "weather": "熊本 6月初約 20–27°C，午後可能陣雨。穿短袖＋薄外套，手提傘放隨身包。", "outfit": "奶油色輕旅行穿搭：短袖、薄防曬外套、好走鞋。今天搬行李，避免長裙與厚底鞋。", "spots": [["交通", "IT766 / CI194 抵達熊本機場", "考察團成員分兩批抵達，先取車、確認 ETC／保險／兒童座椅。", "必做", "熊本空港", "停車：租車公司依現場；加油：出發前確認滿油歸還規則。", "拍登機牌＋熊本熊機場看板，當作考察團開場照。", "60-90分"], ["食物", "和牛燒肉 LIEBE 大津本店", "14:00 午餐，適合剛落地補充能量，附免費停車場。", "必吃", "和牛焼肉 LIEBE 大津本店", "停車：店家免費停車場；附近加油站多，適合先熟悉車況。", "烤肉上桌先拍俯視圖，夾肉時拍動態感。", "75-90分"], ["購物", "熊本 光之森 youme 購物中心", "大型商場，適合補飲料、零食與生活用品。", "必買", "ゆめタウン光の森", "停車：大型商場停車場；加油：回熊本市區前可順路補。", "拍戰利品平鋪照，奶油黃背景會很可愛。", "90分"], ["酒店", "ONE STATION HOTEL KUMAMOTO", "熊本站旁住宿，門口可短暫臨停卸行李，特約 JR 熊本駅ビル第3駐車場。", "酒店", "ONE STATION HOTEL KUMAMOTO", "停車：JR熊本駅ビル第3駐車場，入場起24小時約1000日圓，記得出示停車券。", "房卡＋行李箱＋車站夜景合照。", "Check-in 30分"], ["食物", "Mekkemon Sushi / HalloDay / Birdman", "AMU PLAZA 6F 晚餐、1F 超市可退稅，宵夜 Birdman 到 00:00。", "必吃", "AMU PLAZA KUMAMOTO", "停車：熊本站周邊停車場；購物後回飯店請注意行李分工。", "壽司拍近景，超市戰利品拍『日本第一晚補給照』。", "60-120分"]]}, {"id": "d2", "date": "6/3（三）", "title": "熊本南下宮崎・海岸線開箱", "places": "熊本 → 人吉 → えびの → 高原町 → 青島 → 宮崎", "weather": "移動距離長，山區與海邊溫差明顯。6月宮崎偏悶熱，建議排汗上衣＋防曬。", "outfit": "好走鞋、防曬帽、薄外套。海邊風大，長髮建議髮圈。", "spots": [["食物", "Mr. Donut / MOS Burger / Licht coffee&cakes", "出發前快速早餐與咖啡補給。", "必吃", "熊本駅 Mr Donut", "停車：熊本站周邊；建議駕駛先買咖啡。", "咖啡杯＋車窗出發照。", "20-40分"], ["交通", "HASSENBA 人吉休息站", "10:00 休息，週三館內休館但戶外球磨川沿岸可散步。", "交通", "HASSENBA 人吉", "停車：休息站停車；加油：長途前檢查油量，低於半桶就補。", "拍球磨川與大家的集合照。", "20-30分"], ["景點", "可口可樂 GREEN PARK EBINO", "工廠園區與綠地休息點。", "必拍", "グリーンパークえびの", "停車：園區停車場；適合上廁所與伸展。", "拍紅色 Coca-Cola 標誌，色彩很跳。", "45-60分"], ["食物", "山椒茶屋 Ebinoten", "12:00 午餐，烏龍麵適合長輩與小孩。", "必吃", "山椒茶屋 えびの店", "停車：店家停車場；加油：えびの周邊可補油。", "熱湯麵拍蒸氣，畫面有旅行感。", "50-70分"], ["景點", "宮崎高原町 龍貓公車站", "可愛打卡點，適合小孩與童心大人。", "必拍", "高原町 トトロ バス停", "停車：依現場規範短停，勿擋路。", "人物站牌旁側身拍，像真的等貓巴士。", "20-30分"], ["景點", "青島神社 / 鬼之洗衣板", "海岸線代表景點，神社與奇岩同框。", "必拍", "青島神社 鬼の洗濯板", "停車：青島周邊停車場；海邊注意防滑。", "退潮時拍鬼之洗衣板紋路，低角度更壯觀。", "75-90分"], ["景點", "堀切峠 / 道の駅 フェニックス", "日南海岸展望點，可看海岸線層次。", "必拍", "道の駅 フェニックス", "停車：道之驛停車場；適合買飲料。", "拍公路、棕櫚樹與海，最有南國感。", "30-45分"], ["食物", "壽司虎 迴轉壽司", "16:30 晚餐，建議 16:20 到門口等開門。", "必吃", "寿司虎 新別府本店 宮崎", "停車：店家停車場；熱門店早到好停。", "拍第一盤壽司堆疊，做成豐盛晚餐紀錄。", "70-90分"], ["酒店", "JR Kyushu Hotel Miyazaki", "宮崎站旁住宿，特約三進パーク宮崎駅西口。", "酒店", "JR九州ホテル宮崎", "停車：三進パーク宮崎駅西口，約1000日圓/12:00-隔日12:00。", "拍車站夜景＋房卡。", "Check-in 30分"]]}, {"id": "d3", "date": "6/4（四）", "title": "高千穗神話・阿蘇火山日", "places": "宮崎 → 高千穗 → 上色見 → 白川水源 → 阿蘇", "weather": "高千穗與阿蘇山上比市區低約 3–5°C，午後山區易有霧雨與強風。", "outfit": "好走防滑鞋、薄外套、雨具。草千里風大，長輩建議戴帽但要可固定。", "spots": [["交通", "宮崎出發往高千穗", "07:00 出發，今天是山路與神社步道日，車上備水與小點。", "交通", "JR Kyushu Hotel Miyazaki", "停車：出發前整理行李；加油：宮崎市區先補滿較安心。", "拍車窗山路，做成山路巡航紀錄。", "150分"], ["活動", "高千穗天照大神鐵道", "第一班 9:40，小火車視野好，適合全家拍照。", "必拍", "高千穂あまてらす鉄道", "停車：園區停車場；票務依現場/官網。", "列車正面＋月台合照，拍出童話感。", "60-75分"], ["食物", "高千穗牛燒肉 和", "11:00 午餐，安排在峽谷前補體力。", "必吃", "高千穂牛レストラン和", "停車：店家/周邊停車；山區加油站少，留意油量。", "拍牛肉油花近照。", "70分"], ["景點", "高千穗神社 / 高千穗峽 / 真名井瀑布", "建議停真名井瀑布附近，沿步道走到三段橋。", "必拍", "高千穂峡 真名井の滝", "停車：真名井瀑布附近停車場；步道可能濕滑。", "從步道俯拍瀑布與峽谷交織，是明信片角度。", "100-130分"], ["景點", "上色見熊野座神社", "森林參道神秘感很強，但階梯多、雨天要慢走。", "必拍", "上色見熊野座神社", "停車：神社周邊停車；長輩可量力而行。", "人物站在鳥居下方，讓參道延伸到畫面深處。", "35-50分"], ["景點", "白川水源", "日本名水百選，可帶空瓶裝水。", "必買", "白川水源", "停車：周邊停車場；可作補水點。", "拍水面透明感，手機降低曝光。", "35-45分"], ["景點", "阿蘇火山 / 草千里", "16:30 到，山上風大但景色壯闊，視天候調整。", "必拍", "草千里ヶ浜", "停車：草千里停車場；霧大就縮短停留。", "用廣角拍草原、馬與火山背景。", "60分"], ["食物", "千の森 Ichinokawa", "19:00 晚餐，創意鄉土懷石。", "必吃", "いちの川 阿蘇", "停車：依店家；晚間山路慢行。", "拍精緻餐盤俯視圖。", "90分"], ["酒店", "Fairfield by Marriott Kumamoto Aso", "附免費停車場，旁邊 Lawson，飯店有咖啡與飲水。", "酒店", "Fairfield by Marriott Kumamoto Aso", "停車：飯店免費停車場；便利商店步行約2-3分鐘。", "拍阿蘇夜晚安靜感。", "Check-in 30分"]]}, {"id": "d4", "date": "6/5（五）", "title": "阿蘇・九州自然動物園・別府", "places": "阿蘇 → 九州自然動物園 → 別府", "weather": "山路與動物園戶外活動多，6月可能又曬又突然下雨。", "outfit": "短袖＋薄外套、帽子、防蚊、折傘。動物園建議不穿全白。", "spots": [["景點", "阿蘇神社", "09:00 參拜，神社旁有專屬停車場。", "必拍", "阿蘇神社", "停車：神社旁專屬停車場。", "拍樓門與參道，人物放中間有氣勢。", "45-60分"], ["食物", "Komeko", "10:00 甜點／咖啡時間，作為阿蘇出發前的可愛小停留。", "必吃", "Komeko 阿蘇", "停車：依店家現場；離開前確認往九州自然動物園路線。", "拍甜點、飲品與店外小角落。", "45-60分"], ["活動", "九州自然動物園", "13:30 入園，主打近距離動物體驗；若遇雨，依現場狀況調整停留時間。", "必拍", "アフリカンサファリ 九州自然動物公園", "停車：園區停車場；餵食／巴士依當日現場。", "用連拍抓動物靠近瞬間，小孩表情最珍貴。", "150-180分"], ["食物", "お食事処きむら", "17:45 晚餐，店門口停車位不多，早點到。", "必吃", "お食事処きむら 別府", "停車：店門口專屬但位少，兩台車要早到。", "拍日式定食全景。", "70分"], ["購物", "YouMe Town Beppu", "超市營業至21:00，補隔日飲料、伴手禮。", "必買", "ゆめタウン別府", "停車：商場停車場；可採買重物。", "拍別府限定零食。", "45-60分"], ["景點", "湯霧展望台", "20:00 夜景與溫泉湯霧，免費停車場。", "必拍", "湯けむり展望台", "停車：免費停車場；夜間注意保暖。", "夜景模式拍湯霧，不要開閃光燈。", "30分"], ["酒店", "御宿野乃 別府", "全館榻榻米，進入大廳後脫鞋；有宵夜拉麵與浴區飲料。", "酒店", "御宿野乃 別府", "停車：機械式停車場每晚約1200日圓。", "拍榻榻米大廳與宵夜拉麵。", "Check-in 30分"]]}, {"id": "d5", "date": "6/6（六）", "title": "別府地獄・由布院散策・回熊本", "places": "別府 → 由布院 → 熊本", "weather": "別府溫泉區濕氣重，由布院午後人潮多。6月雨天機率高，傘要好拿。", "outfit": "寬鬆衣物、好走鞋、薄外套。泡足湯可帶小毛巾。", "spots": [["食物", "友永パン屋", "08:30 早餐麵包名店，適合外帶分享。", "必吃", "友永パン屋", "停車：周邊停車需依現場；建議派代表下車買。", "拍紙袋與麵包切面。", "30-45分"], ["景點", "海地獄 / 鐵輪溫泉街", "09:00 海地獄是別府地獄中規模大、景色美，有免費足湯。", "必拍", "海地獄", "停車：大型免費停車場；鐵輪溫泉街步行3-5分。", "拍藍色池面與蒸氣，人物站遠一點更有比例。", "75-90分"], ["食物", "お食事処 とよ常 別府本店", "11:00 午餐排隊名店，建議 10:45 抵達。", "必吃", "とよ常 別府本店", "停車：周邊停車；排隊時派人顧長輩。", "天丼上桌先拍側面高度。", "70-90分"], ["食物", "まめ秀 別府駅前本店", "飯後甜點，別府車站周邊可順逛。", "必買", "まめ秀 別府駅前本店", "停車：別府站周邊；可短暫採買。", "拍甜點包裝，適合做伴手禮紀錄。", "20-30分"], ["景點", "由布院：湯之坪街道 / 花卉村 / 金鱗湖", "13:30 抵達，建議停金鱗湖附近付費停車場，從湖邊往回逛。", "必拍", "金鱗湖", "停車：金鱗湖附近付費停車場；購物重物可分批放車上。", "湖邊倒影、花卉村入口、街道小店招牌都必拍。", "150-180分"], ["食物", "鞠智 kukuchi 可樂餅與銅鑼燒", "由布院散策小吃，邊走邊吃很有旅行感。", "必吃", "鞠智 由布院", "停車：沿用金鱗湖周邊停車。", "手拿可樂餅對焦，背景放湯之坪街道。", "15-25分"], ["酒店", "KUMAMOTO HOTEL CASTLE", "回熊本住宿，有專用停車場約1000日圓/day。", "酒店", "KUMAMOTO HOTEL CASTLE", "停車：飯店專用停車場；入住後超商買隔日早餐。", "拍熊本城飯店外觀與夜色。", "Check-in 30分"]]}, {"id": "d6", "date": "6/7（日）", "title": "熊本市區・工藝與 AEON 補貨日", "places": "熊本市區 → AEON熊本 → OMO5", "weather": "市區日走量較多，週日商場人潮多；下午可能悶熱。", "outfit": "輕便衣物、好走鞋。購物日帶可折疊購物袋與護照。", "spots": [["景點", "熊本縣傳統工藝館", "09:00 開始文化考察，設有免費停車場。", "必拍", "熊本県伝統工芸館", "停車：免費停車場；若市區活動多，早到較穩。", "拍工藝細節與可愛小物。", "60-75分"], ["購物", "AEON 熊本", "10:00-22:00，大型購物與超市，建議停綠色區域靠近超市與退稅。", "必買", "イオンモール熊本", "停車：大型免費停車場；綠色區域靠 AEON Style 與退稅櫃檯。", "戰利品分區拍：藥妝、零食、衣物。", "180-240分"], ["購物", "2nd STREET 永旺商城田崎店", "日本大型二手連鎖，服飾、家電、雜貨可挖寶。", "必買", "セカンドストリート 熊本田崎店", "停車：店鋪/商場停車依現場；大件物品先確認車廂。", "拍挖寶前後對比照。", "45-75分"], ["酒店", "OMO5 熊本", "酒店正面道路禁止停車，使用特約停車場並向櫃檯出示停車券。", "酒店", "OMO5 熊本 by 星野リゾート", "停車：NPC24H熊本縣營或 Passurt 24，依入住規則認證停車券。", "拍 OMO 公共空間與熊本熊元素。", "Check-in 30分"]]}, {"id": "d7", "date": "6/8（一）", "title": "熊本市區・百貨與熊本熊部長", "places": "唐吉軻德 → 櫻町 → 熊本站還車 → 鶴屋 → 上下通", "weather": "購物＋市區步行日，室內外溫差大，午後雨備案容易安排。", "outfit": "薄外套、防水袋、好走鞋。今天戰利品多，建議帶行李秤。", "spots": [["食物", "McDonald’s 早餐", "輕鬆早餐，保留購物體力。", "必吃", "熊本 マクドナルド", "停車：依住宿停車；市區可步行。", "拍早餐晨間集合照。", "30分"], ["購物", "唐吉軻德", "09:00 開始採買藥妝、零食與雜貨。", "必買", "ドン・キホーテ 熊本下通り店", "停車：市區不建議搬太多，重物可先寄放/分工。", "拍購物籃但注意不要拍到他人臉。", "75-100分"], ["購物", "SAKURA MACHI Kumamoto", "11:00 櫻町購物中心，頂樓巨大熊本熊，B1 有黑亭。", "必拍", "SAKURA MACHI Kumamoto", "停車：商場停車或步行；頂樓拍照必去。", "巨大熊本熊用廣角低角度拍，讓牠更巨大。", "90分"], ["交通", "熊本車站還車", "13:30 還車，順逛 BIC CAMERA / AMU PLAZA。", "交通", "熊本駅 レンタカー", "停車/還車：預留加油與檢查車體時間；保存加油收據。", "拍『無事故完成任務』紀念照。", "60分"], ["購物", "鶴屋百貨 / New-S館", "14:00 百貨採買，退稅櫃檯在東館。", "必買", "鶴屋百貨店", "停車：還車後建議市電/步行；退稅預留時間。", "拍百貨櫥窗、包裝袋。", "90分"], ["活動", "熊本熊部長上班表演", "15:00-15:30 表演時間，建議提早卡位。", "必拍", "くまモンスクエア", "停車：市區步行；提早排隊卡位。", "錄短影片，拍揮手、跳舞、轉身瞬間。", "45-60分"], ["購物", "上通 / 下通商店街 / 2nd STREET 熊本下通店", "續逛市區，OMO5 附近方便回飯店放戰利品。", "必買", "下通アーケード", "停車：步行最方便；雨天也好逛。", "拍拱廊街景與招牌燈。", "90-120分"]]}, {"id": "d8", "date": "6/9（二）", "title": "勝烈亭收尾・機場返台", "places": "熊本市區 → 通町筋巴士 → 熊本機場", "weather": "回程日行李多，下午往機場要預留雨天與退稅/托運時間。", "outfit": "舒適搭機服、薄外套、容易脫穿鞋。行動電源放隨身，不可托運。", "spots": [["食物", "勝烈亭 新市街本店", "11:00 午餐，建議提早拿號碼牌，第一波入座較不等。", "必吃", "勝烈亭 新市街本店", "停車：已還車，建議步行/大眾交通。", "炸豬排切面與醬汁研磨芝麻必拍。", "75-90分"], ["購物", "HAB@熊本商場 / Standard Products B1", "10:00-20:00，可做最後補貨。", "必買", "HAB@熊本", "停車：步行；注意行李重量。", "拍最後伴手禮集合照。", "45-60分"], ["交通", "通町筋 → 熊本機場巴士", "OMO5 樓下附近通町筋站，往熊本機場約45-50分鐘，建議15:00前後班次。", "交通", "通町筋 バス停 熊本空港", "停車：無；票價約1000日圓，可刷 IC 卡或投現。", "拍巴士站與行李隊伍，完成考察團任務。", "50分"], ["交通", "CI195 / IT767 回台灣", "CI195 18:40 → TPE 19:55；IT767 19:50 → KHH 21:40。", "交通", "阿蘇くまもと空港", "停車：無；提早到機場整理退稅商品與托運。", "拍登機門與最後熊本熊周邊。", "120分"]]}];
+const catClass = {"食物": "food", "活動": "act", "購物": "shop", "景點": "view", "酒店": "hotel", "交通": "move"};
+let activeDay = 0;
+const weather = [
+  ["6/2（二）｜熊本抵達日","熊本 24–25°C｜雨、局部雷雨與激烈降雨｜降雨機率約50–70%","短袖＋薄外套＋折傘，雨具放行李外層。機場取車、搬行李、移動都要預留時間；若雨勢大，先以 AMU、光之森等室內補給為主。"],
+  ["6/3（三）｜熊本→宮崎","宮崎約22–32°C｜雨勢仍明顯｜降雨機率約60%","排汗短袖、防滑鞋、防水外套。青島與鬼之洗衣板若風浪或雨勢大，改拍鳥居周邊即可，不要靠海邊岩層太近。"],
+  ["6/4（四）｜宮崎→高千穗→阿蘇","宮崎約21–30°C｜多雲、山區雨後濕滑｜降雨機率約40–50%","這天山路多，薄外套＋防滑鞋必備。高千穗峽、神社階梯雨後易滑，長輩慢慢走。"],
+  ["6/5（五）｜阿蘇→九州自然動物園→別府","阿蘇/熊本約20–31°C｜多雲為主、午後留意短暫雨｜降雨機率約40%","短袖＋薄外套＋防蚊。九州自然動物園停留時間長，車上放小毛巾、雨具與防水袋。"],
+  ["6/6（六）｜別府→由布院→熊本","熊本約21–30°C｜多雲為主｜降雨機率約40%","輕便衣物＋好走鞋。海地獄足湯可帶小毛巾，由布院逛街雨傘放隨身。"],
+  ["6/7（日）｜熊本市區＋AEON","熊本約21–29°C｜多雲時有雨｜降雨機率約50%","短袖＋薄外套＋防水袋。建議室內行程優先，AEON、百貨、退稅排隊分工處理。"],
+  ["6/8（一）｜熊本市區購物","熊本約20–30°C｜多雲｜降雨機率約40%","百貨、商店街日，帶防水袋保護戰利品；鞋子以好走為主，午後仍留雨備。"],
+  ["6/9（二）｜熊本→機場返台","熊本→機場｜梅雨季保守估算：多雲或陣雨","舒適搭機服＋薄外套。行動電源放隨身不可託運；提早出發避免雨後塞車或巴士延誤。"]
+];
+
+const packDefault = {
+  "隨身背包":[["護照",1],["錢包 / 信用卡 / IC卡",1],["手機與行動電源",1],["濕紙巾 / 酒精",1],["常備藥 / 暈車藥",1],["摺疊傘",1]],
+  "手提行李（機艙）":[["充電線與轉接頭",2],["薄外套",1],["備用衣物",1],["小孩用品",1],["貴重物品",1]],
+  "托運行李":[["衣物",8],["盥洗用品",1],["洗衣袋",2],["備用鞋",1],["折疊購物袋",3],["行李秤",1]],
+  "日本購物清單":[["藥妝",1],["熊本限定零食",1],["Standard Products 小物",1],["二手服飾挖寶",1],["伴手禮",1]]
+};
+let packCat = "隨身背包";
+let pack = JSON.parse(localStorage.getItem("kyushuPack") || "null") || packDefault;
+let shop = JSON.parse(localStorage.getItem("kyushuShop") || "null") || [["熊本熊周邊",1],["AEON 超市零食",1],["唐吉軻德藥妝",1],["由布院甜點",1],["2nd STREET 挖寶",1]];
+
+function mapUrl(q){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
+
+function renderDaySwitch(){
+  document.getElementById("daySwitch").innerHTML = days.map((d,i)=>`<button class="day-btn ${i===activeDay?'active':''}" onclick="activeDay=${i};renderDaySwitch();renderDay()">${d.date}</button>`).join("");
+}
+function renderDay(){
+  const d = days[activeDay];
+  document.getElementById("dayContainer").innerHTML = `
+  <section class="day-card">
+    <div class="day-head"><div><h2>${d.title}</h2><p>${d.places}</p></div><div class="badge-date">${d.date}</div></div>
+    <div class="tipbox">
+      <div class="tip"><b>建議穿著：</b>${d.outfit}</div>
+      <div class="tip"><b>天氣提示：</b>${d.weather}</div>
+    </div>
+  </section>
+  <div class="spot-wrap">
+    ${d.spots.map((s,idx)=>spotHtml(s, d.id+"-"+idx)).join("")}
+  </div>`;
+}
+function spotHtml(s,key){
+  const [cat,name,desc,tag,q,parking,photo,duration] = s;
+  return `<article class="spot">
+    <div class="spot-top"><span class="cat ${catClass[cat]}">${cat}</span><span class="duration">建議 ${duration}</span></div>
+    <h3>${name}</h3><p>${desc}</p>
+    <div class="tags"><span class="tag">${tag}</span><span class="tag">停車＆加油</span><span class="tag">拍照Tips</span></div>
+    <div class="info-line">🅿️ ${parking}</div>
+    <div class="info-line">📸 ${photo}</div>
+    <div class="actions">
+      <a class="btn" href="${mapUrl(q)}" target="_blank">🧭 Google Maps</a>
+      <button class="btn light" onclick="togglePhoto('${key}')">📷 上傳旅記</button>
+    </div>
+    <div class="photo-area" id="photo-${key}" style="display:none">
+      <label>上傳照片只會顯示在目前裝置，不會上傳雲端。</label>
+      <input type="file" accept="image/*" multiple onchange="previewPhotos(event,'${key}')">
+      <div class="preview" id="preview-${key}"></div>
+    </div>
+  </article>`
+}
+function togglePhoto(key){
+  const el = document.getElementById("photo-"+key);
+  el.style.display = el.style.display === "none" ? "block":"none";
+}
+function previewPhotos(e,key){
+  const box = document.getElementById("preview-"+key);
+  [...e.target.files].slice(0,8).forEach(file=>{
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+    box.appendChild(img);
+  });
+}
+function switchPanel(id){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".navbtn").forEach(b=>b.classList.remove("active"));
+  [...document.querySelectorAll(".navbtn")].find(b=>b.textContent.includes(id==="itinerary"?"行程":id==="guide"?"指南":"天氣")).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function savePack(){localStorage.setItem("kyushuPack",JSON.stringify(pack))}
+function saveShop(){localStorage.setItem("kyushuShop",JSON.stringify(shop))}
+function renderPackTabs(){
+  document.getElementById("packTabs").innerHTML = Object.keys(pack).map(k=>`<button class="day-btn ${k===packCat?'active':''}" onclick="packCat='${k}';renderPackTabs();renderPack()">${k}</button>`).join("");
+}
+function renderPack(){
+  document.getElementById("packList").innerHTML = pack[packCat].map((it,i)=>`<div class="check-row">
+    <input type="checkbox">
+    <span>${it[0]}</span>
+    <input class="qty" type="number" min="1" value="${it[1]}" onchange="pack[packCat][${i}][1]=this.value;savePack()">
+    <button class="delete" onclick="pack[packCat].splice(${i},1);savePack();renderPack()">刪</button>
+  </div>`).join("");
+}
+function addPack(){
+  const v=document.getElementById("newPack").value.trim(); if(!v)return;
+  pack[packCat].push([v,1]); document.getElementById("newPack").value=""; savePack(); renderPack();
+}
+function renderShop(){
+  document.getElementById("shopList").innerHTML = shop.map((it,i)=>`<div class="shop-row">
+    <input type="checkbox">
+    <span>${it[0]}</span>
+    <input class="qty" type="number" min="1" value="${it[1]}" onchange="shop[${i}][1]=this.value;saveShop()">
+    <button class="delete" onclick="shop.splice(${i},1);saveShop();renderShop()">刪</button>
+  </div>`).join("");
+}
+function addShop(){
+  const v=document.getElementById("newShop").value.trim(); if(!v)return;
+  shop.push([v,1]); document.getElementById("newShop").value=""; saveShop(); renderShop();
+}
+
+function fmt(n){return Number(n||0).toLocaleString('zh-TW',{maximumFractionDigits:0})}
+function fmt2(n){return Number(n||0).toLocaleString('zh-TW',{minimumFractionDigits:0,maximumFractionDigits:2})}
+let fxLock=false;
+function calcFx(source){
+  if(fxLock)return;
+  const rate = parseFloat(document.getElementById("fxRate")?.value || "0");
+  const twdEl = document.getElementById("twdInput");
+  const jpyEl = document.getElementById("jpyInput");
+  const memo = document.getElementById("fxMemo");
+  const result = document.getElementById("fxResult");
+  if(!rate || rate<=0){ result.innerHTML = "請先輸入有效匯率。"; return; }
+  fxLock=true;
+  if(source === 'twd'){
+    const twd = parseFloat(twdEl.value || "0");
+    const jpy = twd / rate;
+    jpyEl.value = twd ? Math.round(jpy) : "";
+    memo.value = twd ? `NT$${fmt(twd)} ≈ ¥${fmt(jpy)}` : "輸入金額後自動計算";
+    result.innerHTML = twd ? `台幣 <b>NT$${fmt(twd)}</b><br>約可換到 <b>¥${fmt(jpy)}</b><br><span>用匯率 ${rate} 計算，實際仍以銀行/換匯所為準。</span>` : "輸入台幣或日幣後，這裡會顯示換算結果。";
+  }else if(source === 'jpy'){
+    const jpy = parseFloat(jpyEl.value || "0");
+    const twd = jpy * rate;
+    twdEl.value = jpy ? Math.round(twd) : "";
+    memo.value = jpy ? `¥${fmt(jpy)} ≈ NT$${fmt2(twd)}` : "輸入金額後自動計算";
+    result.innerHTML = jpy ? `日幣 <b>¥${fmt(jpy)}</b><br>約等於 <b>NT$${fmt2(twd)}</b><br><span>買東西時可快速估算台幣金額。</span>` : "輸入台幣或日幣後，這裡會顯示換算結果。";
+  }else{
+    const jpy = parseFloat(jpyEl.value || "0");
+    const twd = parseFloat(twdEl.value || "0");
+    if(jpy) calcFx('jpy'); else if(twd) calcFx('twd');
+  }
+  fxLock=false;
+}
+function setJpy(v){document.getElementById("jpyInput").value=v;calcFx('jpy')}
+function setTwd(v){document.getElementById("twdInput").value=v;calcFx('twd')}
+function renderWeather(){
+  document.getElementById("weatherList").innerHTML = weather.map(w=>`<div class="wday"><div class="wline"><b>${w[0]}</b>｜<span class="weather-main">${w[1]}</span><span class="woutfit">👕 ${w[2]}</span></div></div>`).join("");
+}
+renderDaySwitch(); renderDay(); renderPackTabs(); renderPack(); renderShop(); renderWeather();
+
+let personalExpenses = JSON.parse(localStorage.getItem("kyushuPersonalExpenses") || "[]");
+let editingPersonalExpenseIndex = -1;
+
+function money(n, currency){
+  const value = Number(n || 0);
+  return currency === "TWD"
+    ? "NT$" + Math.round(value).toLocaleString()
+    : "¥" + Math.round(value).toLocaleString();
+}
+
+function getExpenseRate(){
+  const rateInput = document.getElementById("fxRate");
+  const rate = rateInput ? Number(rateInput.value) : 0.22;
+  return rate > 0 ? rate : 0.22;
+}
+
+function renderExpenses(){
+  const list = document.getElementById("expenseList");
+  if(!list) return;
+
+  let jpyTotal = 0;
+  let twdTotal = 0;
+  const rate = getExpenseRate();
+
+  personalExpenses.forEach(e => {
+    const amount = Number(e.amount || 0);
+    if(e.currency === "TWD"){
+      twdTotal += amount;
+      jpyTotal += amount / rate;
+    }else{
+      jpyTotal += amount;
+      twdTotal += amount * rate;
+    }
+  });
+
+  const jpyEl = document.getElementById("expenseJpyTotal");
+  const twdEl = document.getElementById("expenseTwdTotal");
+  const perEl = document.getElementById("expensePerPerson");
+  if(jpyEl) jpyEl.textContent = money(jpyTotal, "JPY");
+  if(twdEl) twdEl.textContent = money(twdTotal, "TWD");
+  if(perEl) perEl.textContent = personalExpenses.length.toLocaleString() + "筆";
+
+  list.innerHTML = personalExpenses.map((e, i) => `
+    <tr>
+      <td>${e.date || "-"}</td>
+      <td>${e.cat || "-"}</td>
+      <td>${e.item || "-"}</td>
+      <td>${money(e.amount, e.currency)}</td>
+      <td>${e.payer || "-"}</td>
+      <td>
+        <button class="edit-exp" onclick="editExpense(${i})">編輯</button>
+        <button class="del-exp" onclick="deleteExpense(${i})">刪除</button>
+      </td>
+    </tr>
+  `).join("") || `<tr><td colspan="6" style="text-align:center;border-radius:14px;border:1px dashed #ead8bd;">尚未新增公費支出</td></tr>`;
+}
+
+function saveExpense(){
+  const date = document.getElementById("expDate")?.value || "";
+  const cat = document.getElementById("expCat")?.value || "雜支";
+  const item = document.getElementById("expItem")?.value.trim() || "";
+  const amount = Number(document.getElementById("expAmount")?.value || 0);
+  const currency = document.getElementById("expCurrency")?.value || "JPY";
+  const payer = document.getElementById("expPayer")?.value.trim() || "";
+
+  if(!item || amount <= 0){
+    alert("請輸入項目名稱與金額");
+    return;
+  }
+
+  const record = {date, cat, item, amount, currency, payer};
+  if(editingPersonalExpenseIndex >= 0){
+    personalExpenses[editingPersonalExpenseIndex] = record;
+  }else{
+    personalExpenses.push(record);
+  }
+  localStorage.setItem("kyushuPersonalExpenses", JSON.stringify(personalExpenses));
+  resetExpenseForm();
+  renderExpenses();
+}
+
+function editExpense(i){
+  const e = personalExpenses[i];
+  if(!e) return;
+  editingPersonalExpenseIndex = i;
+  document.getElementById("expDate").value = e.date || "";
+  document.getElementById("expCat").value = e.cat || "雜支";
+  document.getElementById("expItem").value = e.item || "";
+  document.getElementById("expAmount").value = e.amount || "";
+  document.getElementById("expCurrency").value = e.currency || "JPY";
+  document.getElementById("expPayer").value = e.payer || "";
+  const btn = document.getElementById("expenseSaveBtn");
+  if(btn) btn.textContent = "儲存修改";
+  document.getElementById("expItem").scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+function deleteExpense(i){
+  if(!confirm("確定刪除這筆個人支出嗎？")) return;
+  personalExpenses.splice(i,1);
+  localStorage.setItem("kyushuPersonalExpenses", JSON.stringify(personalExpenses));
+  resetExpenseForm();
+  renderExpenses();
+}
+
+function resetExpenseForm(){
+  editingPersonalExpenseIndex = -1;
+  const today = document.getElementById("expDate");
+  if(today) today.value = "";
+  const item = document.getElementById("expItem");
+  if(item) item.value = "";
+  const amount = document.getElementById("expAmount");
+  if(amount) amount.value = "";
+  const payer = document.getElementById("expPayer");
+  if(payer) payer.value = "";
+  const btn = document.getElementById("expenseSaveBtn");
+  if(btn) btn.textContent = "新增個人支出";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderExpenses();
+  const rateInput = document.getElementById("fxRate");
+  if(rateInput) rateInput.addEventListener("input", renderExpenses);
+});
+
+</script>
+</body>
+</html>
